@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/NEO50A/Downloads/gemini-code-1797213192554.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม_files/css2" rel="stylesheet">
+<script src="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม_files/html2canvas.min.js.download"></script>
+<style>
+:root {
+  --primary: #4f46e5;
+  --dark: #312e81;
+  --secondary: #06b6d4;
+  --accent: #f59e0b;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --paper1: #eef2ff;
+  --paper2: #ecfeff;
+  --border: #c7d2fe;
+  --card: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --bg-grad: radial-gradient(circle at 0% 0%, #e0e7ff 0%, #f8fafc 42%, #cffafe 100%);
+}
+[data-theme="2"] {
+  --primary: #0284c7;
+  --dark: #0c4a6e;
+  --secondary: #38bdf8;
+  --accent: #0ea5e9;
+  --paper1: #f0f9ff;
+  --paper2: #e0f2fe;
+  --border: #bae6fd;
+  --card: #dbeafe;
+  --bg-grad: radial-gradient(circle at 0% 0%, #bae6fd 0%, #f8fafc 45%, #e0f2fe 100%);
+}
+[data-theme="3"] {
+  --primary: #059669;
+  --dark: #064e3b;
+  --secondary: #34d399;
+  --accent: #d97706;
+  --paper1: #ecfdf5;
+  --paper2: #f0fdf4;
+  --border: #a7f3d0;
+  --card: #d1fae5;
+  --bg-grad: radial-gradient(circle at 0% 0%, #a7f3d0 0%, #f8fafc 45%, #ecfdf5 100%);
+}
+[data-theme="4"] {
+  --primary: #e11d48;
+  --dark: #881337;
+  --secondary: #fb7185;
+  --accent: #f59e0b;
+  --paper1: #fff1f2;
+  --paper2: #fff7ed;
+  --border: #fecdd3;
+  --card: #ffe4e6;
+  --bg-grad: radial-gradient(circle at 0% 0%, #fecdd3 0%, #f8fafc 45%, #ffedd5 100%);
+}
+[data-theme="5"] {
+  --primary: #1e293b;
+  --dark: #0f172a;
+  --secondary: #64748b;
+  --accent: #475569;
+  --paper1: #f8fafc;
+  --paper2: #f1f5f9;
+  --border: #cbd5e1;
+  --card: #e2e8f0;
+  --bg-grad: radial-gradient(circle at 0% 0%, #e2e8f0 0%, #f8fafc 50%, #f1f5f9 100%);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg-grad);
+  min-height: 100vh;
+  font-family: 'Kanit', sans-serif;
+  color: var(--ink);
+  transition: background 0.3s ease;
+}
+
+.app {
+  max-width: 1460px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* Modern Glassmorphism Control Panel */
+.panel {
+  position: sticky;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -16px rgba(15, 23, 42, 0.14);
+  padding: 26px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--paper1), var(--paper2));
+  color: var(--dark);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.panel h1 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--dark);
+  line-height: 1.3;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 18px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin: 16px 0;
+}
+
+.field { margin: 13px 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font: 400 14px 'Kanit', sans-serif;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+  transition: all 0.2s ease;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 5px;
+  background: #f8fafc;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Theme Selector */
+.theme-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 4px;
+  background: white;
+  cursor: pointer;
+  font: 400 11.5px 'Kanit', sans-serif;
+  color: #475569;
+  transition: all 0.18s ease;
+}
+.theme-btn:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+.theme-btn .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.7), 0 2px 6px rgba(0,0,0,0.12);
+}
+.theme-btn.active {
+  border-color: var(--primary);
+  background: var(--paper1);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 13px;
+  padding: 12px 14px;
+  color: white;
+  font: 500 14px 'Kanit', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.25);
+  transition: all 0.18s ease;
+}
+.btn:hover { filter: brightness(1.07); transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-full { grid-column: 1 / -1; }
+.generate { background: linear-gradient(135deg, var(--primary), var(--dark)); }
+.answers { background: linear-gradient(135deg, #10b981, #047857); }
+.print { background: linear-gradient(135deg, #f43f5e, #be123c); }
+.jpg { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
+
+.note {
+  background: linear-gradient(145deg, #f8fafc, #ffffff);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 11.8px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Preview Area */
+.preview {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -16px rgba(15, 23, 42, 0.08);
+  padding: 22px 26px 32px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.preview-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dark);
+}
+.preview-pill {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--dark);
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* Modern A4 Sheet Styling */
+.sheet {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 28px;
+  padding: 32px 36px 26px;
+  min-height: 1120px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+.sheet:not(:first-child) {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Top Banner */
+.sheet-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--paper1) 0%, #ffffff 55%, var(--paper2) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.sheet-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--primary) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+.banner-left { position: relative; z-index: 1; }
+.subject-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+.sheet-banner h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.28;
+}
+.sheet-subtitle {
+  font-size: 13px;
+  color: #475569;
+  margin: 3px 0 0;
+}
+
+.banner-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.set-badge {
+  background: #ffffff;
+  border: 1.5px solid var(--primary);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+.level-badge {
+  font-size: 11.5px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  padding: 2px 11px;
+  border-radius: 999px;
+}
+
+/* Student Info Box */
+.student-bar {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr 0.95fr;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+.info-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px 13px;
+  font-size: 13px;
+  color: #334155;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.info-box strong {
+  color: var(--dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dotted-line {
+  flex: 1;
+  border-bottom: 1.5px dotted #94a3b8;
+  height: 16px;
+}
+.score-box {
+  background: linear-gradient(135deg, var(--paper1), #ffffff);
+  border: 1.5px solid var(--border);
+  justify-content: center;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Instruction Callout */
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--primary);
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #334155;
+  margin-bottom: 15px;
+}
+.instruction-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--paper1);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Questions Grid */
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px 15px;
+  flex: 1;
+  align-content: start;
+}
+
+.q {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid var(--card);
+  border-radius: 14px;
+  padding: 11px 14px;
+  min-height: 82px;
+  break-inside: avoid;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+}
+.q-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.expr {
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+.expr sup, .blank sup, .work-line sup { font-size: 0.72em; line-height: 0; }
+.expr sub, .blank sub, .work-line sub { font-size: 0.72em; line-height: 0; vertical-align: sub; }
+
+/* Answer / Workspace Area */
+.q-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2e8f0;
+}
+.ans-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.blank {
+  min-width: 120px;
+  height: 24px;
+  border-bottom: 1.5px dotted #94a3b8;
+  text-align: center;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--green);
+  padding: 0 10px;
+}
+
+/* Show-Work Mode */
+.questions.work-mode .q { min-height: 126px; }
+.work-lines { display: none; margin-top: 8px; }
+.questions.work-mode .work-lines { display: block; }
+.work-line {
+  min-height: 24px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 12.5px;
+  color: #047857;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+/* Revealed Answer State */
+.show-answers .blank {
+  border-bottom: 0;
+  background: var(--green-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  height: auto;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer */
+.sheet-footer {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+.formula-hint {
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--dark);
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+.saving {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  body { padding: 14px; }
+  .app { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .sheet { padding: 24px 20px; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .sheet-banner { flex-direction: column; align-items: flex-start; }
+  .banner-right { align-items: flex-start; flex-direction: row; }
+  .student-bar { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
+  .sheet-footer { flex-direction: column; align-items: flex-start; }
+}
+@media print {
+  body { padding: 0; background: #ffffff; }
+  .app { display: block; max-width: none; }
+  .panel, .preview-head { display: none !important; }
+  .preview { padding: 0; border: 0; box-shadow: none; background: #ffffff; border-radius: 0; }
+  .sheet {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    min-height: 278mm;
+    padding: 8mm 10mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .q { break-inside: avoid; }
+  @page { size: A4; margin: 6mm; }
+}
+</style>
+</head>
+<body data-theme="1">
+
+<div class="app">
+  <aside class="panel">
+    <div class="brand-badge">✦ Modern Math Studio • ม.6/1</div>
+    <h1>ฟังก์ชันเอกซ์โพเนนเชียล<br>และลอการิทึม</h1>
+    <p class="sub">สร้างใบงานอัตโนมัติสูงสุด 40 ชุด พร้อมเฉลยและวิธีคิด</p>
+
+    <div class="field">
+      <label for="schoolName">ชื่อรายวิชา / หัวข้อย่อย</label>
+      <input id="schoolName" type="text" value="คณิตศาสตร์เพิ่มเติม • ชั้นมัธยมศึกษาปีที่ 6" placeholder="ระบุชื่อรายวิชาหรือระดับชั้น">
+    </div>
+
+    <div class="field">
+      <label for="mode">รูปแบบโจทย์</label>
+      <select id="mode">
+        <option value="exp_eq">1. สมการเอกซ์โพเนนเชียล: aˣ = b</option>
+        <option value="log_eval">2. การหาค่าลอการิทึม: logₐ(b) = ?</option>
+        <option value="log_eq">3. สมการลอการิทึม: logₐ(x + k) = n</option>
+        <option value="log_prop">4. สมบัติลอการิทึม (ผลบวก/ผลต่าง)</option>
+        <option value="mixed" selected="">แบบผสมทุกรูปแบบ (แนะนำ)</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="count">จำนวนข้อ / แผ่น</label>
+        <input id="count" type="number" min="1" max="30" value="10">
+      </div>
+      <div class="field">
+        <label for="sheetCount">จำนวนชุด (สูงสุด 40)</label>
+        <input id="sheetCount" type="number" min="1" max="40" value="1">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="maxNum">ขอบเขตเลขชี้กำลัง</label>
+        <select id="maxNum">
+          <option value="3">ไม่เกิน 3</option>
+          <option value="4" selected="">ไม่เกิน 4</option>
+          <option value="5">ไม่เกิน 5</option>
+          <option value="6">ไม่เกิน 6</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">ระดับความยาก</label>
+        <select id="level">
+          <option value="easy">ง่าย</option>
+          <option value="medium" selected="">ปานกลาง</option>
+          <option value="hard">ยาก</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint" id="levelHint">ปานกลาง: ผสมฐาน 2, 3, 5 และมีพจน์บวก/ลบในเลขชี้กำลังหรือหลัง log</div>
+
+    <div class="field">
+      <label for="layoutStyle">รูปแบบพื้นที่ตอบของนักเรียน</label>
+      <select id="layoutStyle">
+        <option value="compact" selected="">ช่องเติมคำตอบ (กะทัดรัด)</option>
+        <option value="work">มีบรรทัดแสดงวิธีทำ + ช่องตอบ</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>ธีมสีใบงาน</label>
+      <div class="theme-row">
+        <button type="button" data-t="1" class="theme-btn active"><span class="dot" style="background:#4f46e5"></span>คราม</button>
+        <button type="button" data-t="2" class="theme-btn"><span class="dot" style="background:#0284c7"></span>ฟ้า</button>
+        <button type="button" data-t="3" class="theme-btn"><span class="dot" style="background:#059669"></span>เขียว</button>
+        <button type="button" data-t="4" class="theme-btn"><span class="dot" style="background:#e11d48"></span>โรส</button>
+        <button type="button" data-t="5" class="theme-btn"><span class="dot" style="background:#1e293b"></span>ดาร์ก</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn generate btn-full" id="new">⟳ สุ่มโจทย์ชุดใหม่</button>
+      <button type="button" class="btn answers btn-full" id="toggle">✓ แสดงเฉลย</button>
+      <button type="button" class="btn print" id="pdf">▣ พิมพ์ / PDF</button>
+      <button type="button" class="btn jpg" id="image">▧ บันทึก JPG</button>
+    </div>
+
+    <div class="note">
+      <strong>สมบัติหลักที่ใช้ในใบงาน:</strong><br>
+      • a<sup>m</sup> = a<sup>n</sup> ⇒ m = n (เมื่อ a &gt; 0, a ≠ 1)<br>
+      • log<sub>a</sub>(b) = n ⇔ a<sup>n</sup> = b<br>
+      • log<sub>a</sub>(M) + log<sub>a</sub>(N) = log<sub>a</sub>(MN)
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="preview-head">
+      <h2>📄 ตัวอย่างใบงานขนาด A4</h2>
+      <span class="preview-pill" id="total">1 แผ่น • 10 ข้อต่อแผ่น</span>
+    </div>
+    <div id="sheets">
+    <section class="sheet ">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม</h1>
+          <p class="sheet-subtitle">คณิตศาสตร์เพิ่มเติม • ชั้นมัธยมศึกษาปีที่ 6</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ 1 / 1</div>
+          <span class="level-badge">ระดับปานกลาง</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / 10</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงหาค่าตัวแปรหรือค่าของนิพจน์ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึมในแต่ละข้อต่อไปนี้</span>
+      </div>
+
+      <div class="questions ">
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">1</span>
+              <span class="expr">จงหาค่าของ log<sub>5</sub>(125)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">2</span>
+              <span class="expr">จงหาค่า x จาก 4<sup>x + 1</sup> = 16</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">3</span>
+              <span class="expr">จงหาค่าของ log<sub>4</sub>(1)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">4</span>
+              <span class="expr">จงหาค่า x จาก log<sub>4</sub>(x + 2) = 3</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">5</span>
+              <span class="expr">จงหาค่าของ log<sub>10</sub>(100)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">6</span>
+              <span class="expr">จงหาค่า x จาก 5<sup>x − 1</sup> = 125</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">7</span>
+              <span class="expr">log<sub>3</sub>(9) + log<sub>3</sub>(3)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">8</span>
+              <span class="expr">จงหาค่า x จาก log<sub>5</sub>(x − 4) = 3</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">9</span>
+              <span class="expr">จงหาค่า x จาก 10<sup>x + 1</sup> = 1000</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">10</span>
+              <span class="expr">log<sub>10</sub>(10000) − log<sub>10</sub>(10)</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+      </div>
+
+      <footer class="sheet-footer">
+        <span>ผู้จัดทำ: นายณัฐภูมินทร์ ศรีรักษา เลขที่ 4 ม.6/1</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา</span>
+      </footer>
+    </section>
+  </div>
+  </main>
+</div>
+
+<div class="saving" id="saving">กำลังสร้างไฟล์ภาพความละเอียดสูง กรุณารอสักครู่…</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let worksheets = [], answersVisible = false;
+
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = arr => arr[rand(0, arr.length - 1)];
+
+function makeQuestion(kind, level, maxExp) {
+  const bases = level === "easy" ? [2, 3, 10] : level === "medium" ? [2, 3, 4, 5, 10] : [2, 3, 4, 5, 6, 7];
+
+  // 1. สมการเอกซ์โพเนนเชียล
+  if (kind === "exp_eq") {
+    const a = pick(bases);
+    const maxP = Math.min(maxExp, a === 10 ? 4 : (a >= 5 ? 3 : maxExp));
+    const n = rand(2, Math.max(2, maxP));
+    const rhs = Math.pow(a, n);
+
+    if (level === "easy") {
+      return {
+        expr: `จงหาค่า x จาก ${a}<sup>x</sup> = ${rhs}`,
+        ans: `x = ${n}`,
+        explanation: `${a}<sup>x</sup> = ${a}<sup>${n}</sup> ดังนั้น x = ${n}`
+      };
+    } else if (level === "medium") {
+      const k = rand(1, 4);
+      const isAdd = rand(0, 1) === 0;
+      const xVal = isAdd ? n - k : n + k;
+      const expStr = isAdd ? `x + ${k}` : `x − ${k}`;
+      return {
+        expr: `จงหาค่า x จาก ${a}<sup>${expStr}</sup> = ${rhs}`,
+        ans: `x = ${xVal}`,
+        explanation: `${expStr} = ${n} ⇒ x = ${xVal}`
+      };
+    } else {
+      const c = rand(2, 3);
+      const k = rand(1, 5);
+      const isAdd = rand(0, 1) === 0;
+      const target = isAdd ? c * 1 + k : c * 1 - k; // กำหนด x = 1,2,3 แบบลงตัว
+      const xVal = rand(1, 3);
+      const rhsExp = isAdd ? c * xVal + k : c * xVal - k;
+      const realA = pick([2, 3]);
+      const realVal = Math.pow(realA, Math.max(2, Math.min(5, rhsExp)));
+      const finalN = Math.round(Math.log(realVal) / Math.log(realA));
+      const d = finalN - c * xVal;
+      const signStr = d === 0 ? "" : (d > 0 ? ` + ${d}` : ` − ${Math.abs(d)}`);
+      return {
+        expr: `จงหาค่า x จาก ${realA}<sup>${c}x${signStr}</sup> = ${realVal}`,
+        ans: `x = ${xVal}`,
+        explanation: `${c}x${signStr} = ${finalN} ⇒ ${c}x = ${c * xVal} ⇒ x = ${xVal}`
+      };
+    }
+  }
+
+  // 2. การหาค่าลอการิทึม
+  if (kind === "log_eval") {
+    const a = pick(bases);
+    const maxP = Math.min(maxExp, a === 10 ? 4 : (a >= 5 ? 3 : maxExp));
+    const n = level === "easy" ? rand(1, Math.max(2, maxP)) : rand(-2, Math.max(2, maxP));
+
+    if (n >= 0) {
+      const val = Math.pow(a, n);
+      return {
+        expr: `จงหาค่าของ log<sub>${a}</sub>(${val})`,
+        ans: `${n}`,
+        explanation: `เพราะ ${a}<sup>${n}</sup> = ${val}`
+      };
+    } else {
+      const denom = Math.pow(a, Math.abs(n));
+      return {
+        expr: `จงหาค่าของ log<sub>${a}</sub>(1/${denom})`,
+        ans: `${n}`,
+        explanation: `เพราะ 1/${denom} = ${a}<sup>${n}</sup> ดังนั้นได้ ${n}`
+      };
+    }
+  }
+
+  // 3. สมการลอการิทึม
+  if (kind === "log_eq") {
+    const a = pick(level === "easy" ? [2, 3, 10] : [2, 3, 4, 5]);
+    const maxP = Math.min(maxExp, a === 10 ? 3 : (a >= 4 ? 3 : 4));
+    const n = rand(1, Math.max(2, maxP));
+    const powerVal = Math.pow(a, n);
+
+    if (level === "easy") {
+      return {
+        expr: `จงหาค่า x จาก log<sub>${a}</sub>(x) = ${n}`,
+        ans: `x = ${powerVal}`,
+        explanation: `แปลงเป็นรูปเลขยกกำลัง: x = ${a}<sup>${n}</sup> = ${powerVal}`
+      };
+    } else {
+      const k = rand(1, 6);
+      const isAdd = rand(0, 1) === 0;
+      const xVal = isAdd ? powerVal - k : powerVal + k;
+      const inside = isAdd ? `x + ${k}` : `x − ${k}`;
+      return {
+        expr: `จงหาค่า x จาก log<sub>${a}</sub>(${inside}) = ${n}`,
+        ans: `x = ${xVal}`,
+        explanation: `${inside} = ${a}<sup>${n}</sup> = ${powerVal} ⇒ x = ${xVal}`
+      };
+    }
+  }
+
+  // 4. สมบัติลอการิทึม (ผลบวก / ผลต่าง)
+  if (kind === "log_prop") {
+    const a = pick([2, 3, 5, 10]);
+    const isPlus = level === "easy" ? true : rand(0, 1) === 0;
+    const n = rand(2, a === 10 ? 3 : (a === 5 ? 3 : 4));
+    const target = Math.pow(a, n);
+
+    if (isPlus) {
+      const p1 = rand(1, n - 1);
+      const p2 = n - p1;
+      const m1 = Math.pow(a, p1);
+      const m2 = Math.pow(a, p2);
+      return {
+        expr: `log<sub>${a}</sub>(${m1}) + log<sub>${a}</sub>(${m2})`,
+        ans: `${n}`,
+        explanation: `log<sub>${a}</sub>(${m1}×${m2}) = log<sub>${a}</sub>(${target}) = ${n}`
+      };
+    } else {
+      const p2 = rand(1, 2);
+      const p1 = n + p2;
+      const m1 = Math.pow(a, p1);
+      const m2 = Math.pow(a, p2);
+      return {
+        expr: `log<sub>${a}</sub>(${m1}) − log<sub>${a}</sub>(${m2})`,
+        ans: `${n}`,
+        explanation: `log<sub>${a}</sub>(${m1}÷${m2}) = log<sub>${a}</sub>(${target}) = ${n}`
+      };
+    }
+  }
+
+  return makeQuestion("log_eval", level, maxExp);
+}
+
+function generate() {
+  const count = Math.max(1, Math.min(30, Number($("count").value) || 10));
+  $("count").value = count;
+  const sheetCount = Math.max(1, Math.min(40, Number($("sheetCount").value) || 1));
+  $("sheetCount").value = sheetCount;
+
+  const maxExp = Number($("maxNum").value);
+  const level = $("level").value;
+  const mode = $("mode").value;
+
+  const allKinds = ["exp_eq", "log_eval", "log_eq", "log_prop"];
+  const kinds = mode === "mixed" ? allKinds : [mode];
+
+  const globallySeen = new Set();
+  worksheets = [];
+
+  for (let page = 0; page < sheetCount; page++) {
+    const items = [], seen = new Set();
+    let tries = 0;
+    while (items.length < count && tries < count * sheetCount * 160) {
+      tries++;
+      const kind = mode === "mixed" ? kinds[items.length % kinds.length] : kinds[0];
+      const q = makeQuestion(kind, level, maxExp);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key) && !globallySeen.has(key)) {
+        seen.add(key);
+        globallySeen.add(key);
+        items.push(q);
+      }
+    }
+    let fallback = 0;
+    while (items.length < count && fallback < count * 120) {
+      fallback++;
+      const q = makeQuestion(kinds[rand(0, kinds.length - 1)], level, maxExp);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key)) {
+        seen.add(key);
+        items.push(q);
+      }
+    }
+    if (mode === "mixed") {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+    }
+    worksheets.push(items);
+  }
+  render();
+}
+
+function render() {
+  const levelNames = { easy: "ระดับง่าย", medium: "ระดับปานกลาง", hard: "ระดับท้าทาย" };
+  const levelText = levelNames[$("level").value];
+  const isWorkMode = $("layoutStyle").value === "work";
+  const subtitle = $("schoolName").value.trim() || "คณิตศาสตร์เพิ่มเติม • ชั้นมัธยมศึกษาปีที่ 6";
+
+  $("total").textContent = `${worksheets.length} แผ่น • ${$("count").value || 10} ข้อต่อแผ่น`;
+
+  $("sheets").innerHTML = worksheets.map((items, page) => `
+    <section class="sheet ${answersVisible ? "show-answers" : ""}">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม</h1>
+          <p class="sheet-subtitle">${escapeHtml(subtitle)}</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ ${page + 1} / ${worksheets.length}</div>
+          <span class="level-badge">${levelText}</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / ${items.length}</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงหาค่าตัวแปรหรือค่าของนิพจน์ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึมในแต่ละข้อต่อไปนี้</span>
+      </div>
+
+      <div class="questions ${isWorkMode ? "work-mode" : ""}">
+        ${items.map((q, i) => `
+          <div class="q">
+            <div class="q-top">
+              <span class="num">${i + 1}</span>
+              <span class="expr">${q.expr}</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line">${answersVisible ? "แนวคิด: " + q.explanation : ""}</div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">${answersVisible ? "เฉลย =" : "ตอบ"}</span>
+              <span class="blank">${answersVisible ? q.ans : ""}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <footer class="sheet-footer">
+        <span>ผู้จัดทำ: นายณัฐภูมินทร์ ศรีรักษา เลขที่ 4 ม.6/1</span>
+        <span class="formula-hint">โรงเรียนพนมศึกษา</span>
+      </footer>
+    </section>
+  `).join("");
+
+  $("toggle").textContent = answersVisible ? "✕ ซ่อนเฉลย" : "✓ แสดงเฉลย";
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+$("new").addEventListener("click", generate);
+$("toggle").addEventListener("click", () => { answersVisible = !answersVisible; render(); });
+$("pdf").addEventListener("click", () => window.print());
+
+$("image").addEventListener("click", async () => {
+  const overlay = $("saving");
+  overlay.style.display = "flex";
+  try {
+    await document.fonts.ready;
+    const sheets = document.querySelectorAll(".sheet");
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await html2canvas(sheets[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/jpeg", 0.96);
+      a.download = `${answersVisible ? "เฉลย" : "ใบงาน"}-เอกซ์โพเนนเชียลและลอการิทึม-ชุดที่-${i + 1}.jpg`;
+      a.click();
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } catch (e) {
+    alert("ไม่สามารถสร้างไฟล์ JPG ได้ กรุณาลองใหม่");
+    console.error(e);
+  } finally {
+    overlay.style.display = "none";
+  }
+});
+
+["mode", "count", "sheetCount", "maxNum", "level"].forEach(id => $(id).addEventListener("change", generate));
+["layoutStyle", "schoolName"].forEach(id => $(id).addEventListener("input", render));
+
+$("level").addEventListener("change", () => {
+  $("levelHint").textContent = {
+    easy: "ง่าย: ฐาน 2, 3, 10 เลขชี้กำลังเป็นจำนวนเต็มบวกไม่ซับซ้อน",
+    medium: "ปานกลาง: ผสมฐาน 2, 3, 5 และมีพจน์บวก/ลบในเลขชี้กำลังหรือหลัง log",
+    hard: "ยาก: มีสัมประสิทธิ์หน้า x เลขชี้กำลังติดลบ และใช้สมบัติผลบวก/ผลต่าง"
+  }[$("level").value];
+});
+
+document.querySelectorAll("[data-t]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.body.dataset.theme = btn.dataset.t;
+    document.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("active", x === btn));
+  });
+});
+
+generate();
+</script>
+
+</body></html>
